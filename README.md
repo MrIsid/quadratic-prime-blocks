@@ -1,5 +1,7 @@
 # Long runs of distinct positive primes from non-Euler quadratic polynomials
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24885443.svg)](https://doi.org/10.5281/zenodo.24885443)
+
 Igor Sidorenko — Independent researcher, Yerevan, Armenia — isidmymail@gmail.com — December 2026
 
 Euler's polynomial n² − n + 41 gives 40 distinct prime values on 40 consecutive integers.
@@ -88,4 +90,6 @@ All results are computational and can be checked independently with the code in 
 
 ## License and citation
 
-Code and data: MIT License (`LICENSE`). Please cite the paper as described in `CITATION.cff`.
+Code and data: MIT License (`LICENSE`). Please cite as described in `CITATION.cff`:
+
+> Igor Sidorenko, *Long runs of distinct positive primes from non-Euler quadratic polynomials*, 2026. Code and data: https://github.com/MrIsid/quadratic-prime-blocks, doi:10.5281/zenodo.24885443.

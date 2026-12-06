@@ -13,6 +13,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[nameinlink,capitalise]{cleveref}
 \hypersetup{pdftitle={Long runs of distinct positive primes from non-Euler quadratic polynomials},pdfauthor={Igor Sidorenko}}
@@ -38,7 +39,7 @@
 \title{Long runs of distinct positive primes from\\ non-Euler quadratic polynomials:\\
 blocks of length 37 and 39, an exhaustive bound,\\ and a search for 41}
 \author{Igor Sidorenko\\ \small Independent researcher, Yerevan, Armenia\\ \small \href{mailto:isidmymail@gmail.com}{\texttt{isidmymail@gmail.com}}}
-\date{December 2026}
+\date{December 2026\\[4pt] \small Code and data: \url{https://github.com/MrIsid/quadratic-prime-blocks},\ \ DOI \href{https://doi.org/10.5281/zenodo.24885443}{10.5281/zenodo.24885443}}
 
 \begin{document}
 \maketitle
@@ -471,7 +472,7 @@ probability of success of the new work & -- & $\approx30\%$ & $\approx60\%$ & $\
 %======================================================================
 \section{Reproducibility}\label{sec:repro}
 
-The repository that accompanies this paper contains:
+The repository that accompanies this paper, \url{https://github.com/MrIsid/quadratic-prime-blocks}, is archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.24885443}{10.5281/zenodo.24885443}. It contains:
 \begin{itemize}
 \item \texttt{src/qgen.cpp} (version 7) and \texttt{src/bf.cpp} (brute force for validation);
 \item \texttt{verify/verify\_blocks.py}, an independent script in pure Python that checks all blocks of \cref{tab:records,tab:typeI} by trial division, with an optional second check by SymPy;

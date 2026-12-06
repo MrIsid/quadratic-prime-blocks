@@ -7,7 +7,10 @@ authors:
     affiliation: "Independent researcher, Yerevan, Armenia"
     email: isidmymail@gmail.com
 date-released: 2026-12-06
-version: "1.0"
+version: "1.1"
+doi: 10.5281/zenodo.24885443
+repository-code: "https://github.com/MrIsid/quadratic-prime-blocks"
+url: "https://doi.org/10.5281/zenodo.24885443"
 license: MIT
 keywords:
   - prime-generating polynomials
