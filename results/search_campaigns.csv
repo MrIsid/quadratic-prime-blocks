@@ -1,0 +1,11 @@
+id,machine,threads,mode,L_min,X,discriminant_range,selection,result,notes
+lap-1,laptop Intel i5-12450H,8,search+anchor (exhaustive),38,1e7,all |D| (both signs),all admissible D,no non-Euler block of length >=38,~6.2e9 forms; D>0 part re-verified with qgen v7 (see paper)
+lap-2,laptop Intel i5-12450H,8,top rank=delta,38,4e7,0<|D|<=DposMax,top 1% of admissible D (score>=3.200822),found L=39 block 32502n^2+27120n+1048129,64.85 min; 7.2e9 forms; 2026-11-28
+lap-3,laptop Intel i5-12450H,8,top rank=delta,41,1e8,portions,top 1%,none,
+srv1-a..e,rented server (friend),90,top rank=delta,41,3e8,|D|<=1e13 in 5 portions of 2e12,top 1% (score>=3.221883),none,~2000 s per portion
+srv1-f..g,rented server (friend),90,top rank=delta,41,1e9,|D|<=2e12 in 2 portions,top 1% (score>=3.059513),none,5937 s + 5517 s
+srv2-t1,rented server 2x AMD EPYC 7K62 (friend),180,top rank=delta,41,3e8,1e13<|D|<=3e13,top 1%,none,~840 s per portion
+srv2-t2,rented server 2x AMD EPYC 7K62 (friend),180,top rank=delta (band),41,3e8,|D|<=1e13,band between top 1% and top 3%,none,~1370 s per portion
+srv2-t3,rented server 2x AMD EPYC 7K62 (friend),180,top rank=delta,41,3e8,3e13<|D|<=5e13,top 1%,none,24 of 25 portions of t1-t3 completed
+srv2-A',rented server 2x AMD EPYC 7K62 (friend),180,top rank=delta,41,6e8,|D|<=4e13,top 1% (score>=3.147771),started then paused,status of the last portions unknown
+extreme,cloud container,2,search restricted to single D,33,1e9,141 discriminants with smallest L(1,chi) among |D|<=1e6,complete for each selected D,only the known 37 (D=-991027) and 35 (D=-222643),

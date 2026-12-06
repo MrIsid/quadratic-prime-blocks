@@ -1,0 +1,11 @@
+# Independent census of minimal heights H(34..37) by a separate program (height_census_independent.cpp, written by ChatGPT).
+# For each L it checks all windows up to the stated height X and reports the first hit.
+L=34 X=32077 checked=6230885 euler=21 hits=1 seconds=0.14473
+HIT a=43 b=-537 c=2971 X=32077
+L=35 X=34421 checked=7052029 euler=18 hits=1 seconds=0.151978
+HIT a=43 b=-537 c=2971 X=34421
+L=36 X=69539 checked=57552574 euler=15 hits=1 seconds=0.8614
+HIT a=193 b=-6251 c=51899 X=69539
+L=37 X=76991 checked=72032357 euler=12 hits=1 seconds=1.08572
+HIT a=193 b=-6251 c=51899 X=76991
+L=38 X=76991 checked=66047288 euler=9 hits=0 seconds=1.00655

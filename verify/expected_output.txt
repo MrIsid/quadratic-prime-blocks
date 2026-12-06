@@ -1,0 +1,46 @@
+== Non-Euler records ==
+f(n) = 32502n^2 +27120n +1048129, n = -27..11: L = 39, min = 1048129, max = 24009847, D = -135529660632, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 89  values < q*^2: 0  h(D) = -  L(1,chi) = -
+    neighbours: f(-28) = 25770337 = 3659*7043;  f(12) = 6053857 = 2243*2699
+f(n) = 193n^2 +75n +1291, n = -20..16: L = 37, min = 1291, max = 76991, D = -991027, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 41  values < q*^2: 3  h(D) = 63  L(1,chi) = 0.198814
+    neighbours: f(-21) = 84829 = 41*2069;  f(17) = 58343 = 41*1423
+f(n) = 43n^2 +21n +1297, n = -28..6: L = 35, min = 1297, max = 34421, D = -222643, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 43  values < q*^2: 7  h(D) = 33  L(1,chi) = 0.219715
+    neighbours: f(-29) = 36851 = 43*857;  f(7) = 3551 = 53*67
+f(n) = 557n^2 +451n +263023, n = -5..29: L = 35, min = 263023, max = 744539, D = -585811843, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 109  values < q*^2: 0  h(D) = -  L(1,chi) = -
+    neighbours: f(-6) = 280369 = 181*1549;  f(30) = 777853 = 521*1493
+f(n) = 514n^2 +322n +257, n = -11..22: L = 34, min = 257, max = 256117, D = -424708, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 73  values < q*^2: 6  h(D) = 64  L(1,chi) = 0.308521
+    neighbours: f(-12) = 70409 = 181*389;  f(23) = 279569 = 263*1063
+f(n) = -3n^2 +3n +675299, n = -466..-433: L = 34, min = 22433, max = 111533, D = 8103597, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 61  values < q*^2: 0  h(D) = -  L(1,chi) = -
+    neighbours: f(-467) = 19631 = 67*293;  f(-432) = 114131 = 61*1871
+f(n) = 32502n^2 -1727988n +24009847, n = 0..38: L = 39, min = 1048129, max = 24009847, D = -135529660632, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 89  values < q*^2: 0  h(D) = -  L(1,chi) = -
+    neighbours: f(-1) = 25770337 = 3659*7043;  f(39) = 6053857 = 2243*2699
+f(n) = 193n^2 -7645n +76991, n = 0..36: L = 37, min = 1291, max = 76991, D = -991027, Euler family: no
+    positive: True  prime: True  distinct: True  maximal: True  sympy: ok  q* = 41  values < q*^2: 3  h(D) = 63  L(1,chi) = 0.198814
+    neighbours: f(-1) = 84829 = 41*2069;  f(37) = 58343 = 41*1423
+
+== Type I (guaranteed) blocks: every value must be below q*^2 ==
+  1n^2 +1n +41, n = 0..39: G = 40, D = -163, q* = 41, max = 1601, Euler family: yes, OK = True
+  4n^2 +2n +41, n = -20..19: G = 40, D = -652, q* = 41, max = 1601, Euler family: yes, OK = True
+  9n^2 +3n +41, n = -13..13: G = 27, D = -1467, q* = 41, max = 1601, Euler family: yes, OK = True
+  9n^2 +3n +367, n = -12..11: G = 24, D = -13203, q* = 41, max = 1627, Euler family: yes, OK = True
+  2n^2 +0n +29, n = -20..0: G = 21, D = -232, q* = 29, max = 829, Euler family: no, OK = True
+  24n^2 +18n +131, n = -10..10: G = 21, D = -12252, q* = 53, max = 2711, Euler family: no, OK = True
+  4n^2 +0n +163, n = -19..0: G = 20, D = -2608, q* = 41, max = 1607, Euler family: yes, OK = True
+  16n^2 +4n +41, n = -10..9: G = 20, D = -2608, q* = 41, max = 1601, Euler family: yes, OK = True
+  16n^2 +12n +43, n = -10..9: G = 20, D = -2608, q* = 41, max = 1523, Euler family: yes, OK = True
+  -8n^2 +6n +661, n = -8..9: G = 18, D = 21188, q* = 41, max = 661, Euler family: no, OK = True
+  2n^2 +0n -199, n = -27..-11: G = 17, D = 1592, q* = 37, max = 1259, Euler family: no, OK = True
+  1n^2 +1n +17, n = 0..15: G = 16, D = -67, q* = 17, max = 257, Euler family: no, OK = True
+  4n^2 +2n +17, n = -8..7: G = 16, D = -268, q* = 17, max = 257, Euler family: no, OK = True
+  25n^2 +5n +41, n = -8..7: G = 16, D = -4075, q* = 41, max = 1601, Euler family: yes, OK = True
+  25n^2 +15n +43, n = -8..7: G = 16, D = -4075, q* = 41, max = 1523, Euler family: yes, OK = True
+  4n^2 +4n +653, n = -16..-1: G = 16, D = -10432, q* = 41, max = 1613, Euler family: yes, OK = True
+  16n^2 +8n +653, n = -8..7: G = 16, D = -41728, q* = 41, max = 1613, Euler family: yes, OK = True
+
+ALL CHECKS PASSED

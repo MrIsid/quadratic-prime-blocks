@@ -1,0 +1,16 @@
+# STATS lines of the L = 41 campaign on the 90-thread server (qgen top --rank delta, top 1%)
+# Each portion: header line with the |D| range, then the final STATS line of qgen. runs=0: no block found. control_D: extra random 0.2% of non-selected D processed as a control.
+s41_a  |D| in (0, 2000000000000]
+STATS mode=top rank=delta L=41 X=300000000 T=83 score>=3.221883 wheel_D=37411504888 searched_D=11783851 (control_D=2033964) skipped_D=1016129365 skipped_pairs=0 (D,u)=27820514391 forms=25550891663 runs=0 seconds=2081.24
+s41_b  |D| in (2000000000000, 4000000000000]
+STATS mode=top rank=delta L=41 X=300000000 T=83 score>=3.221883 wheel_D=37411504927 searched_D=11883672 (control_D=2036506) skipped_D=1016035342 skipped_pairs=0 (D,u)=26435468371 forms=24383965883 runs=0 seconds=1953.20
+s41_c  |D| in (4000000000000, 6000000000000]
+STATS mode=top rank=delta L=41 X=300000000 T=83 score>=3.221883 wheel_D=37411504849 searched_D=11956962 (control_D=2034402) skipped_D=1015959639 skipped_pairs=0 (D,u)=26376035186 forms=24176629470 runs=0 seconds=1923.07
+s41_d  |D| in (6000000000000, 8000000000000]
+STATS mode=top rank=delta L=41 X=300000000 T=83 score>=3.221883 wheel_D=37411504969 searched_D=11993034 (control_D=2036134) skipped_D=1015924558 skipped_pairs=0 (D,u)=26226372044 forms=23930177527 runs=0 seconds=1879.39
+s41_e  |D| in (8000000000000, 10000000000000]
+STATS mode=top rank=delta L=41 X=300000000 T=83 score>=3.221883 wheel_D=37411504865 searched_D=12007812 (control_D=2037524) skipped_D=1015915492 skipped_pairs=0 (D,u)=26052608588 forms=23699685444 runs=0 seconds=1930.66
+s41_f  |D| in (0, 1000000000000]
+STATS mode=top rank=delta L=41 X=1000000000 T=83 score>=3.059513 wheel_D=18705752463 searched_D=6442075 (control_D=1015856) skipped_D=507516882 skipped_pairs=0 (D,u)=68773656668 forms=65381740784 runs=0 seconds=5938.36
+s41_g  |D| in (1000000000000, 2000000000000]
+STATS mode=top rank=delta L=41 X=1000000000 T=83 score>=3.059513 wheel_D=18705752425 searched_D=6443523 (control_D=1015857) skipped_D=507510736 skipped_pairs=0 (D,u)=63912340469 forms=62419240305 runs=0 seconds=5519.75

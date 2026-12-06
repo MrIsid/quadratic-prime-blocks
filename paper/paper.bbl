@@ -1,0 +1,168 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baker(1966)]{Baker1966}
+Alan Baker.
+\newblock Linear forms in the logarithms of algebraic numbers {I}.
+\newblock \emph{Mathematika}, 13:\penalty0 204--216, 1966.
+
+\bibitem[Bateman and Horn(1962)]{BatemanHorn1962}
+Paul~T. Bateman and Roger~A. Horn.
+\newblock A heuristic asymptotic formula concerning the distribution of prime
+  numbers.
+\newblock \emph{Mathematics of Computation}, 16:\penalty0 363--367, 1962.
+
+\bibitem[Boston and Greenwood(1995)]{BostonGreenwood1995}
+Nigel Boston and Marshall~L. Greenwood.
+\newblock Quadratics representing primes.
+\newblock \emph{American Mathematical Monthly}, 102:\penalty0 595--599, 1995.
+
+\bibitem[Burgess(1962)]{Burgess1962}
+D.~A. Burgess.
+\newblock On character sums and {$L$}-series.
+\newblock \emph{Proceedings of the London Mathematical Society (3)},
+  12:\penalty0 193--206, 1962.
+
+\bibitem[Dress and Landreau(2014)]{DressLandreau2014}
+Fran{\c c}ois Dress and Bernard Landreau.
+\newblock Polyn{\^o}mes de degr{\'e} sup{\'e}rieur {\`a} 2 prenant beaucoup de
+  valeurs premi{\`e}res, 2014.
+\newblock arXiv:1402.7312 [math.NT].
+
+\bibitem[Dress and Olivier(1999)]{DressOlivier1999}
+Fran{\c c}ois Dress and Michel Olivier.
+\newblock Polyn{\^o}mes prenant des valeurs premi{\`e}res.
+\newblock \emph{Experimental Mathematics}, 8:\penalty0 319--338, 1999.
+
+\bibitem[Euler(1774)]{Euler1772}
+Leonhard Euler.
+\newblock Extrait d'une lettre de {M}. {E}uler le p{\`e}re {\`a} {M}.
+  {B}ernoulli, concernant le {M}{\'e}moire imprim{\'e} parmi ceux de 1771.
+\newblock \emph{Nouveaux M{\'e}moires de l'Acad{\'e}mie royale des Sciences et
+  Belles-Lettres de Berlin}, 1772:\penalty0 35--36, 1774.
+\newblock Enestr{\"o}m index E461.
+
+\bibitem[Fung and Williams(1990)]{FungWilliams1990}
+G.~W. Fung and H.~C. Williams.
+\newblock Quadratic polynomials which have a high density of prime values.
+\newblock \emph{Mathematics of Computation}, 55:\penalty0 345--353, 1990.
+
+\bibitem[Granville(2008)]{Granville2008}
+Andrew Granville.
+\newblock Prime number patterns.
+\newblock \emph{American Mathematical Monthly}, 115:\penalty0 279--296, 2008.
+
+\bibitem[Granville and Mollin(2000)]{GranvilleMollin2000}
+Andrew Granville and R.~A. Mollin.
+\newblock Rabinowitsch revisited.
+\newblock \emph{Acta Arithmetica}, 96:\penalty0 139--153, 2000.
+
+\bibitem[Granville and Soundararajan(2003)]{GranvilleSound2003}
+Andrew Granville and K.~Soundararajan.
+\newblock The distribution of values of {$L(1,\chi_d)$}.
+\newblock \emph{Geometric and Functional Analysis}, 13:\penalty0 992--1028,
+  2003.
+
+\bibitem[Green and Tao(2008)]{GreenTao2008}
+Ben Green and Terence Tao.
+\newblock The primes contain arbitrarily long arithmetic progressions.
+\newblock \emph{Annals of Mathematics}, 167:\penalty0 481--547, 2008.
+
+\bibitem[Green and Tao(2010)]{GreenTao2010}
+Ben Green and Terence Tao.
+\newblock Linear equations in primes.
+\newblock \emph{Annals of Mathematics}, 171:\penalty0 1753--1850, 2010.
+
+\bibitem[Green et~al.(2012)Green, Tao, and Ziegler]{GTZ2012}
+Ben Green, Terence Tao, and Tamar Ziegler.
+\newblock An inverse theorem for the {G}owers {$U^{s+1}[N]$}-norm.
+\newblock \emph{Annals of Mathematics}, 176:\penalty0 1231--1372, 2012.
+
+\bibitem[Hardy and Littlewood(1923)]{HardyLittlewood1923}
+G.~H. Hardy and J.~E. Littlewood.
+\newblock Some problems of `{P}artitio numerorum'; {III}: On the expression of
+  a number as a sum of primes.
+\newblock \emph{Acta Mathematica}, 44:\penalty0 1--70, 1923.
+
+\bibitem[Heegner(1952)]{Heegner1952}
+Kurt Heegner.
+\newblock Diophantische {A}nalysis und {M}odulfunktionen.
+\newblock \emph{Mathematische Zeitschrift}, 56:\penalty0 227--253, 1952.
+
+\bibitem[Jacobson and Williams(2003)]{JacobsonWilliams2003}
+Michael~J. Jacobson, Jr. and Hugh~C. Williams.
+\newblock New quadratic polynomials with high densities of prime values.
+\newblock \emph{Mathematics of Computation}, 72:\penalty0 499--519, 2003.
+
+\bibitem[Kravitz et~al.(2025)Kravitz, Woo, and Xu]{KWX2025}
+Noah Kravitz, Katharine Woo, and Max~Wenqiang Xu.
+\newblock The distribution of prime values of random polynomials, 2025.
+\newblock arXiv:2512.03292 [math.NT].
+
+\bibitem[Littlewood(1928)]{Littlewood1928}
+J.~E. Littlewood.
+\newblock On the class-number of the corpus {$P(\sqrt{-k})$}.
+\newblock \emph{Proceedings of the London Mathematical Society (2)},
+  27:\penalty0 358--372, 1928.
+
+\bibitem[Meyrignac(2006)]{ZimmermannPGP2006}
+Jean-Charles Meyrignac.
+\newblock Al {Z}immermann's programming contests: Prime generating polynomials,
+  final report.
+\newblock \url{http://euler.free.fr/contest/PGPReport.htm}, 2006.
+
+\bibitem[Mollin(1997)]{Mollin1997}
+R.~A. Mollin.
+\newblock Prime-producing quadratics.
+\newblock \emph{American Mathematical Monthly}, 104:\penalty0 529--544, 1997.
+
+\bibitem[{OEIS Foundation Inc.}(2016)]{OEIS_A272284}
+{OEIS Foundation Inc.}
+\newblock Sequence {A272284}: Numbers n such that $43n^2 - 537n + 2971$ is
+  prime.
+\newblock The On-Line Encyclopedia of Integer Sequences,
+  \url{https://oeis.org/A272284}, 2016.
+
+\bibitem[{PrimeGrid}()]{PrimeGridAP27}
+{PrimeGrid}.
+\newblock {AP27} search.
+\newblock \url{https://www.primegrid.com}.
+\newblock First AP27 found in 2019; accessed December 2026.
+
+\bibitem[Rabinowitsch(1913)]{Rabinowitsch1913}
+G.~Rabinowitsch.
+\newblock Eindeutigkeit der {Z}erlegung in {P}rimzahlfaktoren in quadratischen
+  {Z}ahlk{\"o}rpern.
+\newblock In \emph{Proceedings of the Fifth International Congress of
+  Mathematicians (Cambridge, 1912)}, volume~1, pages 418--421, 1913.
+
+\bibitem[Rivera(n.d.)]{Rivera232}
+Carlos Rivera.
+\newblock Puzzle 232: Prime-generating quadratic polynomials.
+\newblock Problems \& Puzzles,
+  \url{https://www.primepuzzles.net/puzzles/puzz_232.htm}, n.d.
+\newblock Accessed December 2026.
+
+\bibitem[Siegel(1935)]{Siegel1935}
+Carl~Ludwig Siegel.
+\newblock {\"U}ber die {C}lassenzahl quadratischer {Z}ahlk{\"o}rper.
+\newblock \emph{Acta Arithmetica}, 1:\penalty0 83--86, 1935.
+
+\bibitem[Stark(1967)]{Stark1967}
+H.~M. Stark.
+\newblock A complete determination of the complex quadratic fields of
+  class-number one.
+\newblock \emph{Michigan Mathematical Journal}, 14:\penalty0 1--27, 1967.
+
+\bibitem[Weisstein(2026)]{MathWorldPGP}
+Eric~W. Weisstein.
+\newblock Prime-generating polynomial.
+\newblock From MathWorld---A Wolfram Web Resource,
+  \url{https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html}, 2026.
+\newblock Accessed December 2026.
+
+\end{thebibliography}

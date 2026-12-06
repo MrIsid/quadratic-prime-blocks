@@ -1,0 +1,8 @@
+L,H(L),polynomial,window,how_verified
+34,32077,43n^2-537n+2971,n=0..33,qgen census + independent census (ChatGPT) + qgen search
+35,34421,43n^2-537n+2971,n=0..34,qgen census + independent census (ChatGPT) + qgen search
+36,69539,193n^2+75n+1291,n=-19..16,qgen census + independent census (ChatGPT) + qgen search
+37,76991,193n^2+75n+1291,n=-20..16,qgen census + independent census (ChatGPT) + qgen search
+38,>1e7 (non-Euler),-,-,exhaustive qgen search to 1e7 (see paper)
+38,<=22314361,32502n^2+27120n+1048129,n=-26..11,sub-window of the 39-block
+39,<=24009847,32502n^2+27120n+1048129,n=-27..11,upper bound only

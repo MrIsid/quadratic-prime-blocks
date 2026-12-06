@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Long runs of distinct positive primes from non-Euler quadratic polynomials"
+authors:
+  - family-names: Sidorenko
+    given-names: Igor
+    affiliation: "Independent researcher, Yerevan, Armenia"
+    email: isidmymail@gmail.com
+date-released: 2026-12-06
+version: "1.0"
+license: MIT
+keywords:
+  - prime-generating polynomials
+  - quadratic polynomials
+  - Euler polynomial
+  - computational number theory
+abstract: >-
+  Code, data and paper for a search for quadratic polynomials outside Euler's family
+  (discriminant -163t^2) whose values on consecutive integers are distinct positive primes.
+  Includes blocks of length 39 (32502n^2+27120n+1048129) and 37 (193n^2+75n+1291),
+  minimal heights H(34..37), and an exhaustive bound to height 10^7.

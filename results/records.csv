@@ -1,0 +1,9 @@
+L,a,b,c,n_start,n_end,discriminant,min_value,max_value,note
+39,32502,27120,1048129,-27,11,-135529660632,1048129,24009847,"found 2026-11-28, laptop, qgen top --rank delta, X=4e7"
+37,193,75,1291,-20,16,-991027,1291,76991,"minimal height H(37)=76991; H(36)=69539 is a sub-window"
+35,43,21,1297,-28,6,-222643,1297,34421,"rediscovery of 43n^2-537n+2971 (J. Brox, MathWorld 2006) via n->6-n; H(35)=34421, H(34)=32077 sub-window"
+35,557,451,263023,-5,29,-585811843,263023,744539,"Type III (no guaranteed value)"
+34,514,322,257,-11,22,-424708,257,256117,""
+34,-3,3,675299,-466,-433,8103597,22433,111533,"positive discriminant (slope)"
+39,32502,-1727988,24009847,0,38,-135529660632,1048129,24009847,"same block shifted to start at n=0"
+37,193,-7645,76991,0,36,-991027,1291,76991,"same block shifted to start at n=0"

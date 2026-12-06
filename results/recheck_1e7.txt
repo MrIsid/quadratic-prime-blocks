@@ -1,0 +1,26 @@
+# Recheck for the paper (December 2026): qgen v7, L>=38, X=1e7, T=77, 2 threads, Linux
+# Positive discriminants (search --sign pos), four portions of |D|:
+portion 1: STATS L=38 X=10000000 T=77 wheel_D=2805862879 good_D=150516817 (D,u)_mask=33688024845 (D,u)_gap=4033003416 (D,u)_roots=1371069274 forms=1153931057 forms_with_run=0 runs=0 seconds=903.08
+portion 2: STATS L=38 X=10000000 T=77 wheel_D=2805862852 good_D=150516014 (D,u)_mask=31160977698 (D,u)_gap=3745558271 (D,u)_roots=1202678269 forms=1071400097 forms_with_run=0 runs=0 seconds=778.12
+portion 3: STATS L=38 X=10000000 T=77 wheel_D=2805862877 good_D=150517987 (D,u)_mask=21224653853 (D,u)_gap=2552865711 (D,u)_roots=805470780 forms=730307601 forms_with_run=0 runs=0 seconds=579.44
+portion 4: STATS L=38 X=10000000 T=77 wheel_D=2530655958 good_D=135752676 (D,u)_mask=6697876767 (D,u)_gap=805571491 (D,u)_roots=251516744 forms=230670479 forms_with_run=0 runs=0 seconds=303.79
+# runs found in positive discriminants: 0
+# Anchor mode (blocks containing a value <= 77), all signs:
+anchor run=40 D=-163 a=1 b=1 c=41 n=0..39 euler=1
+anchor run=40 D=-652 a=4 b=2 c=41 n=-20..19 euler=1
+anchor run=40 D=-1467 a=9 b=3 c=41 n=-13..26 euler=1
+anchor run=40 D=-163 a=1 b=3 c=43 n=-1..38 euler=1
+anchor run=40 D=-652 a=4 b=6 c=43 n=-20..19 euler=1
+anchor run=40 D=-163 a=1 b=5 c=47 n=-2..37 euler=1
+anchor run=40 D=-652 a=4 b=10 c=47 n=-21..18 euler=1
+anchor run=40 D=-1467 a=9 b=15 c=47 n=-27..12 euler=1
+anchor run=40 D=-163 a=1 b=7 c=53 n=-3..36 euler=1
+anchor run=40 D=-652 a=4 b=14 c=53 n=-21..18 euler=1
+anchor run=40 D=-1467 a=9 b=21 c=53 n=-14..25 euler=1
+anchor run=40 D=-163 a=1 b=9 c=61 n=-4..35 euler=1
+anchor run=40 D=-652 a=4 b=18 c=61 n=-22..17 euler=1
+anchor run=40 D=-163 a=1 b=11 c=71 n=-5..34 euler=1
+anchor run=40 D=-652 a=4 b=22 c=71 n=-22..17 euler=1
+anchor run=40 D=-1467 a=9 b=33 c=71 n=-28..11 euler=1
+ANCHOR_STATS L=38 X=10000000 T=77 items=760313 tested=518256914 runs=16 seconds=1142.27
+# non-Euler anchor runs: 0

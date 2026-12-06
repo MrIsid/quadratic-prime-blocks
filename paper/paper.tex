@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\hypersetup{pdftitle={Long runs of distinct positive primes from non-Euler quadratic polynomials},pdfauthor={Igor Sidorenko}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\qs}{q^{*}}
+\newcommand{\Lone}{L(1,\chi_\Delta)}
+\newcommand{\qgen}{\texttt{qgen}}
+\input{recheck_note}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title{Long runs of distinct positive primes from\\ non-Euler quadratic polynomials:\\
+blocks of length 37 and 39, an exhaustive bound,\\ and a search for 41}
+\author{Igor Sidorenko\\ \small Independent researcher, Yerevan, Armenia\\ \small \href{mailto:isidmymail@gmail.com}{\texttt{isidmymail@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1772 Euler observed that $n^2-n+41$ takes forty distinct prime values on forty consecutive integers. Every quadratic polynomial known to do at least as well with \emph{positive} values belongs to Euler's own family, the polynomials of discriminant $-163t^2$; the longer runs of $43$ and $45$ primes found by Fung and Ruby pass through negative values and count primes in absolute value. I study the strict problem: how many pairwise distinct positive primes can a quadratic polynomial outside Euler's family take on consecutive integers? I report the polynomial
+\[
+32502n^2+27120n+1048129,\qquad -27\le n\le 11
+\]
+(equivalently $32502n^2-1727988n+24009847$, $0\le n\le 38$), which gives $39$ such primes, and $193n^2+75n+1291$, which gives $37$. The longest such polynomial I found in the literature, $43n^2-537n+2971$ (J.~Brox, 2006), gives $35$. Exhaustive computations show that the smallest possible largest value of a run of length $34$, $35$, $36$, $37$ is $32077$, $34421$, $69539$, $76991$, and that no run of length $\ge 38$ outside Euler's family has all its values below $10^{7}$. I also classify runs by how many of their values are prime for purely algebraic reasons, list all such ``guaranteed'' runs of length $\ge16$ with $|\Delta|\le 6\cdot10^{9}$, explain the role of $\Lone$, and describe the search program and the computations behind the results. A run of length $41$ outside Euler's family exists by the Green--Tao--Ziegler theorem; I explain why the searches so far have not found one.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+In a short letter to Daniel Bernoulli published in 1774, Euler remarked that the first forty terms of the progression $41,43,47,53,61,71,\dots$ with general term $41-x+x^2$ are all prime~\cite{Euler1772}. Euler's polynomial, usually written $n^2+n+41$, is probably the best known ``prime-generating'' formula, and its behaviour is now fully explained. By a theorem of Rabinowitsch~\cite{Rabinowitsch1913}, $n^2+n+A$ is prime for $n=0,\dots,A-2$ exactly when the imaginary quadratic field $\Q(\sqrt{1-4A})$ has class number one. By the theorem of Heegner, Baker and Stark~\cite{Heegner1952,Baker1966,Stark1967} there are only nine such fields, the largest of discriminant $-163=1-4\cdot41$. So no polynomial of the form $n^2+n+A$ beats Euler.
+
+Other quadratic polynomials have been searched for a long time. Fung and Ruby found polynomials that give $43$ and $45$ primes on consecutive integers, for example $36n^2-810n+2753$ for $0\le n\le 44$ (see~\cite{DressLandreau2014,MathWorldPGP}). These records, however, count $|f(n)|$: inside the run some values are negative. In the 2006 Al Zimmermann programming contest the category of \emph{positive distinct} prime values was won, for degree two, by Euler's polynomial itself~\cite{ZimmermannPGP2006}. C.~Rivera searched $1\le a\le 50$ and found six polynomials with forty positive distinct prime values; all six are substitutions into Euler's polynomial. He conjectured that no quadratic polynomial does better~\cite{Rivera232}.
+
+\paragraph{The problem.} I call a \emph{block} of length $L$ a pair $(f,I)$, where $f(n)=an^2+bn+c\in\Z[n]$ and $I$ is a set of $L$ consecutive integers, such that the values $f(n)$, $n\in I$, are pairwise distinct positive primes. Every polynomial obtained from Euler's by a substitution $n\mapsto kn+j$ has discriminant $-163k^2$. I exclude this \emph{Euler family} $\Delta=-163t^2$ and ask how long a block can be outside it. The goal of the project was a block of length $41$, one more than Euler's.
+
+\paragraph{Results.} The main results are the following.
+\begin{enumerate}
+\item A block of length $39$: $32502n^2+27120n+1048129$, $-27\le n\le 11$, equivalently $32502n^2-1727988n+24009847$, $0\le n\le 38$ (\cref{thm:39}).
+\item A block of length $37$: $193n^2+75n+1291$, $-20\le n\le 16$, equivalently $193n^2-7645n+76991$, $0\le n\le 36$. It is the lowest block of this length.
+\item The minimal heights $H(34)=32077$, $H(35)=34421$, $H(36)=69539$, $H(37)=76991$, each confirmed by two independent algorithms (\cref{thm:heights}).
+\item No non-Euler block of length $\ge 38$ has all its values $\le 10^7$ (\cref{thm:1e7}).
+\item A classification of blocks by the share of values that are prime for algebraic reasons, and the complete list of the $17$ such ``guaranteed'' blocks of length $\ge16$ with $|\Delta|\le 6\cdot10^{9}$; outside the Euler family the longest has length $21$ (\cref{prop:typeI}).
+\item The search program \qgen{}, independent verification tools, and an estimate of the computation needed to find a block of length $41$ (\cref{sec:why}).
+\end{enumerate}
+To my knowledge the blocks of lengths $37$ and $39$ are new. I compared them with MathWorld~\cite{MathWorldPGP}, the final report of the 2006 contest~\cite{ZimmermannPGP2006}, Rivera's pages~\cite{Rivera232}, the work of Dress, Olivier and Landreau~\cite{DressOlivier1999,DressLandreau2014} and the OEIS. My block of length $35$ is not new: it is the polynomial $43n^2-537n+2971$ of J.~Brox~\cite{MathWorldPGP,OEIS_A272284} under $n\mapsto 6-n$.
+
+\paragraph{Organisation.} \Cref{sec:setting} fixes notation and \cref{sec:related} reviews earlier work. \Cref{sec:structure} proves the elementary lemmas and describes the classification and the guaranteed blocks. \Cref{sec:heur} explains the role of $\Lone$ and states the counting theorem. \Cref{sec:algorithm} describes the search program, \cref{sec:results} the results, \cref{sec:campaigns} the computations, and \cref{sec:why} what a block of length $41$ would cost. Every numerical claim is reproducible with the published code, and every block can be checked in seconds with an independent script (\cref{sec:repro}). The use of AI assistants is described in \cref{sec:ai}.
+
+%======================================================================
+\section{Setting and notation}\label{sec:setting}
+
+Let $f(n)=an^2+bn+c$ with $a,b,c\in\Z$, $a\neq0$, and $\Delta=b^2-4ac$. Shifts and reflections $n\mapsto \pm n+k$ map blocks to blocks and preserve $a$ and $\Delta$; I identify blocks that differ by such a map. A block of length $L\ge 2$ forces $\gcd(a,b,c)=1$. A prime $p$ is \emph{split}, \emph{inert} or \emph{ramified} according as $(\Delta/p)=+1$, $-1$ or $0$.
+
+\begin{definition}
+For a block $B=(f,I)$:
+\begin{itemize}
+\item the \emph{height} is $X(B)=\max_{n\in I}f(n)$;
+\item $H(L)$ is the smallest height of a non-Euler block of length $L$;
+\item $\qs(f)$ is the smallest prime that divides at least one value of $f$;
+\item $q(\Delta)$ is the smallest odd split prime;
+\item $\chi_\Delta=(\Delta/\cdot)$ and $\Lone=\sum_{m\ge1}\chi_\Delta(m)/m$. For a fundamental $\Delta<-4$ the class number formula gives $\Lone=\pi h(\Delta)/\sqrt{|\Delta|}$.
+\end{itemize}
+\end{definition}
+
+The values of $f$ are the values of the binary quadratic form $F(x,y)=ax^2+bxy+cy^2$ on the line $y=1$. A prime $p\nmid\Delta$ is represented by $F$ only if $\chi_\Delta(p)=+1$, so primes with $\chi_\Delta(p)=-1$ never divide a value of $f$. A polynomial is therefore ``good'' when many small primes are inert, which tends to make $\Lone$ small. This links the problem with class numbers.
+
+%======================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Class number one and Euler's family.} Rabinowitsch's theorem and the Heegner--Baker--Stark theorem explain $n^2+n+41$ completely~\cite{Rabinowitsch1913,Heegner1952,Baker1966,Stark1967}. Mollin~\cite{Mollin1997} surveys prime-producing quadratics and analogues for real quadratic fields. Granville and Mollin~\cite{GranvilleMollin2000} relate long initial runs of primes to small values of $L(1,\chi)$ and to possible Landau--Siegel zeros. Such statements are hard to make explicit because Siegel's lower bound for $L(1,\chi)$~\cite{Siegel1935} is ineffective.
+
+\paragraph{Records.} \Cref{tab:known} lists the known quadratic records by category. Fung (1988) and Ruby (1989) found $43$ and $45$ primes in absolute value; Speiser (2005) found another $43$~\cite{DressLandreau2014,MathWorldPGP}. MathWorld also lists $67n^2-3849n+48481$ (J.~Garcia, 2020) with $37$ distinct primes, but $18$ of its $37$ values are negative. The longest non-Euler block with positive values that I found in the literature is $43n^2-537n+2971$ with $35$ primes, communicated by J.~Brox to MathWorld on 27 March 2006~\cite{MathWorldPGP,OEIS_A272284}. A participant named Jose R.~Brox L\'opez appears in the results of the 2006 contest~\cite{ZimmermannPGP2006}, which was running at that time, so this is probably the same person.
+
+\begin{table}[t]
+\centering\small
+\caption{Quadratic polynomials with long runs of prime values on consecutive integers, written so that the run starts at $n=0$ (or $n=1$ for Euler). ``Abs.'' means that some values are negative and primality refers to $|f(n)|$. The centred forms of the last two polynomials are given in \cref{tab:records}.}\label{tab:known}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+Polynomial & Range & Distinct primes & Values & Source\\
+\midrule
+$36n^2-810n+2753$ & $0..44$ & 45 & abs. & Ruby (1989)\\
+$47n^2-1701n+10181$ & $0..42$ & 43 & abs. & Fung (1988)\\
+$103n^2-4707n+50383$ & $0..42$ & 43 & abs. & Speiser (2005)\\
+$n^2-n+41$ & $1..40$ & 40 & positive & Euler (1772), $\Delta=-163$\\
+$67n^2-3849n+48481$ & $0..36$ & 37 & abs. & Garcia (2020)\\
+$43n^2-537n+2971$ & $0..34$ & 35 & positive & Brox (2006)\\
+\midrule
+$32502n^2-1727988n+24009847$ & $0..38$ & \textbf{39} & positive & this paper\\
+$193n^2-7645n+76991$ & $0..36$ & \textbf{37} & positive & this paper\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Searches and heuristics.} Boston and Greenwood~\cite{BostonGreenwood1995} normalised quadratic polynomials and studied the number of primes among $100$ consecutive values. Dress and Olivier~\cite{DressOlivier1999} gave probabilistic models for degree two, both for ``$n$ out of $n$'' and ``$k$ out of $n$''. Dress and Landreau~\cite{DressLandreau2014} extended this to higher degree with large computations. Fung and Williams~\cite{FungWilliams1990} and Jacobson and Williams~\cite{JacobsonWilliams2003} searched for quadratics with record Hardy--Littlewood density by sieving discriminants with $\chi_\Delta(p)=-1$ for all small $p$. The discriminant $-991027=1-4\cdot247757$ of my block of length $37$ is also the discriminant of the high-density polynomial $n^2+n+247757$ from that line of work; my block comes from a different, non-principal, form of the same discriminant.
+
+\paragraph{Existence.} By the Hardy--Littlewood and Bateman--Horn conjectures~\cite{HardyLittlewood1923,BatemanHorn1962}, a single admissible polynomial should have infinitely many blocks of every length; this is not proved even for $L=1$. For the family of all quadratic polynomials the question is settled. Granville~\cite{Granville2008} observed that the Green--Tao theorem~\cite{GreenTao2008} gives, for every $d$ and $k$, polynomials of degree $d$ whose first $k$ values are distinct primes. In \cref{thm:count} I record the counting version for quadratics, which follows from the work of Green, Tao and Ziegler~\cite{GreenTao2010,GTZ2012}. Recently Kravitz, Woo and Xu~\cite{KWX2025} proved averaged forms of Bateman--Horn and of the prime tuples conjecture for random polynomials with large coefficients.
+
+\paragraph{Analogy.} A block is a ``curved'' arithmetic progression of primes. The record for arithmetic progressions of primes, $27$ terms, was found by the distributed project PrimeGrid~\cite{PrimeGridAP27}; the first AP27 took about three years of volunteer computing.
+
+%======================================================================
+\section{Elementary structure}\label{sec:structure}
+
+\subsection{Local and geometric lemmas}
+
+\begin{lemma}[guarantee zone]\label{lem:zone}
+Every value of $f$ in the interval $(1,\qs(f)^2)$ is prime.
+\end{lemma}
+\begin{proof}
+Such a value has no prime factor below $\qs(f)$. A composite number below $\qs(f)^2$ has a prime factor below $\qs(f)$.
+\end{proof}
+
+For an odd prime $p\nmid a$, $f$ has $1+\chi_\Delta(p)$ roots modulo $p$. If $p\mid a$ and $p\nmid b$, $f$ is linear modulo $p$ and has one root. If $p\mid a$ and $p\mid b$, there is no root. A split prime cannot divide both $a$ and $b$ (that would force $p\mid\Delta$), so it always divides some value; hence $\qs(f)\le q(\Delta)$.
+
+\begin{lemma}[local bound]\label{lem:local}
+Let $p$ be an odd prime and let $(f,I)$ be a block of length $L$ that does not contain the value $p$.
+\begin{enumerate}
+\item If $f$ has two roots modulo $p$ with difference $d\not\equiv0$, then $L\le\max(d,p-d)-1\le p-2$. For $p\nmid a$ the difference is $d\equiv \sqrt{\Delta}\,a^{-1}\pmod p$; it depends only on $\Delta$ and $a\bmod p$.
+\item If $f$ has exactly one root modulo $p$, then $L\le p-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The arguments $n$ with $p\mid f(n)$ form one or two residue classes modulo $p$. A block avoids them, since a value divisible by $p$ and different from $p$ is composite.
+\end{proof}
+
+In particular, if all values of a block of length $L$ exceed $L$, then $(\Delta/p)\ne+1$ for every odd prime $p\le L$, and $p\mid\Delta$ forces $p\mid a$ and $p\mid b$. For the block of length $37$ the bound is attained: the roots of $193n^2+75n+1291$ modulo $41$ are $n\equiv17$ and $n\equiv20$, so a run avoiding them has length at most $37$. Since every value of this polynomial exceeds $41$, \emph{no} block of this polynomial is longer than $37$.
+
+\begin{lemma}[length of a guaranteed block]\label{lem:guar}
+Let $(f,I)$ be a block of length $G\ge16$ with all values below $\qs(f)^2$. Then
+\[
+G-1-\frac{1}{G-1}<\frac{4\,\qs(f)^2}{\sqrt{|\Delta|}}.
+\]
+\end{lemma}
+\begin{proof}
+Let $M=\max_I f<\qs(f)^2$ and $k=G-1$. I show $M\ge (k-1/k)\sqrt{|\Delta|}/4$ in each geometric case.
+
+\emph{$\Delta<0$, $a>0$.} The endpoint of $I$ farthest from the vertex is at distance at least $k/2$ from it, so $M\ge |\Delta|/(4a)+a k^2/4\ge k\sqrt{|\Delta|}/2$ by the inequality of arithmetic and geometric means.
+
+\emph{$\Delta>0$, $a<0$.} Then $f>0$ only between the real roots $r_1<r_2$, so $I\subset(r_1,r_2)$, and $w=r_2-r_1=\sqrt\Delta/|a|>k$. Write $f(n)=|a|(n-r_1)(r_2-n)$. If $I$ lies on one side of the midpoint, its endpoint nearest the midpoint is at distance $\ge k$ from one root and $\ge w/2$ from the other, so $M\ge|a|kw/2=k\sqrt\Delta/2$. Otherwise some $n\in I$ is within $1/2$ of the midpoint and $M\ge|a|(w^2-1)/4\ge |a|(wk-1)/4$. Since $|a|=\sqrt\Delta/w<\sqrt\Delta/k$, this gives $M>(k-1/k)\sqrt\Delta/4$.
+
+\emph{$\Delta>0$, $a>0$.} If $I$ lies on one side of both roots, say $n>r_2$, the far endpoint $n_1$ satisfies $n_1-r_2>k$ and $n_1-r_1>k+w$, so $M>a\,k\,w=k\sqrt\Delta$. If $I$ meets both sides, the interval $(r_1,r_2)$ contains no integer, so $w<1$ and $a>\sqrt\Delta$; the endpoint of $I$ farther from this interval is at distance more than $(k-1)/2$ from both roots, so $M>a\big((k-1)/2\big)^2>\sqrt\Delta\,(k-1)^2/4$, which exceeds $k\sqrt\Delta/4$ since $k\ge15$.
+\end{proof}
+
+\begin{lemma}[finiteness of the search region]\label{lem:region}
+Let $(f,I)$ be a block of length $L=k+1$ with all values in $(T,X]$. Then
+\begin{enumerate}
+\item $|a|\,\lfloor k^2/4\rfloor\le X-T-1$;
+\item if $\Delta<0$, then $|\Delta|\le 4X^2/k^2$;
+\item if $\Delta>0$, then $\Delta< 4|a|X+\max\!\big(a^2,\,X^2/k^2\big)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Normalise $I=\{0,\dots,k\}$. (1) For $0\le i\le k$,
+\[
+f(i)-\frac{(k-i)f(0)+i f(k)}{k}=-a\,i(k-i).
+\]
+Take $i=\lfloor k/2\rfloor$. The weighted mean of $f(0)$ and $f(k)$ lies in $[T+1,X]$, and so does $f(i)$.
+
+(2) As in the proof of \cref{lem:guar}, $X\ge|\Delta|/(4a)+ak^2/4\ge k\sqrt{|\Delta|}/2$.
+
+(3) Use $\Delta=(2an+b)^2-4af(n)$, valid for every $n$. If the vertex $v=-b/(2a)$ lies within distance $1/2$ of some $n\in I$, then $|2an+b|\le|a|$ and $\Delta\le a^2+4|a|X$. Otherwise $I$ lies on one side of $v$; say $v<0$ (the other side is symmetric) and put $y=2a\cdot0+b=b$. If $a>0$, then $0<4af(0)=y^2-\Delta$ and $4af(k)=(y+2ak)^2-\Delta\le 4aX$, so $4aky<4aX$ and $\Delta<y^2<X^2/k^2$. If $a<0$, $f$ decreases on $I$; from $f(k)>0$ we get $\Delta>(|y|+2|a|k)^2$, and $\Delta=y^2+4|a|f(0)\le y^2+4|a|X$. Together, $|y|<X/k$ and $\Delta<X^2/k^2+4|a|X$.
+\end{proof}
+
+\begin{remark}
+A first version of the search program used the continuous bounds $|a|\le 4X/k^2$ and $\Delta\le16X^2/k^2$ for both signs of $\Delta$. For $\Delta>0$ these are wrong: the vertex of a hump, or the gap between the real roots, may lie between two integers. ChatGPT found two counterexamples with $L=8$ ($-98231n^2+98189n+1179323$ and $7309n^2+7301n+233$). The program was corrected (\cref{sec:algorithm}); for $\Delta<0$ the old bounds were correct.
+\end{remark}
+
+\begin{lemma}[distinctness and parity]\label{lem:dist}
+For $i\neq j$, $f(i)=f(j)$ if and only if $i+j=-b/a$. If $L\ge 4$, all values of a block are odd, which happens exactly when $c$ is odd and $a+b$ is even. Then $\Delta\equiv5\pmod 8$ for odd $a$ and $4\mid\Delta$ for even $a$.
+\end{lemma}
+\begin{proof}
+$f(i)-f(j)=(i-j)\big(a(i+j)+b\big)$. Next, $f(n+2)-f(n)=2(2an+2a+b)$ is even. In a block of length $L\ge4$ every position has a partner at distance $2$ inside the block, so an even value would force a second even value; both would have to equal $2$, contradicting distinctness. All values are odd exactly when $f(0)=c$ and $f(1)=a+b+c$ are odd. If $a$ is odd, then $b$ and $c$ are odd and $\Delta=b^2-4ac\equiv1-4\equiv5\pmod8$; if $a$ is even, then $b$ is even and $4\mid\Delta$.
+\end{proof}
+
+\begin{lemma}[conductor]\label{lem:cond}
+The values of $f$ along an arithmetic progression $n=kt+j$ form the values of $g(t)=f(kt+j)$, of discriminant $\Delta k^2$. For $p\mid k$, $g$ is constant modulo $p$, so $p$ no longer divides any value. The price is that the values grow by a factor of about $k^2$.
+\end{lemma}
+
+The Euler family contains $E(n)=n^2+n+41$ and also $E(2n)$ and $E(3n)$ (discriminants $-652$ and $-1467$). Excluding $\Delta=-163t^2$ removes all these.
+
+\subsection{Classification}
+
+The guarantee zone of \cref{lem:zone} suggests splitting the values of a block into those that are prime ``for free'' (below $\qs^2$) and those that are prime by luck. Let $\lambda$ be the number of values $\ge\qs(f)^2$ and $\gamma=(L-\lambda)/L$ the \emph{guaranteed share}.
+\begin{itemize}
+\item \textbf{Type I (guaranteed):} $\gamma=1$. Only algebra holds the block together. Examples: Euler, $2n^2+29$, $24n^2+18n+131$.
+\item \textbf{Type II (mixed):} $0<\gamma<1$. Example: $193n^2+75n+1291$ ($3$ guaranteed values, $34$ lucky ones).
+\item \textbf{Type III (luck):} $\gamma=0$. Example: the block of length $39$ ($\qs=89$, all values exceed $89^2$).
+\end{itemize}
+A second, geometric, axis records where the block lies on the parabola: around the minimum (\emph{vertex}, $\Delta<0$), around the maximum (\emph{hump}, $\Delta>0$, $a<0$), or on one branch (\emph{slope}, $\Delta>0$). A third axis is the family: the fundamental discriminant $\Delta_0$ and the conductor $t$ with $\Delta=\Delta_0t^2$.
+
+About $15\,000$ blocks of lengths $16$--$32$ (exhaustive searches at heights $10^5$ and $3\cdot10^5$, both signs of $\Delta$, Euler family excluded) show three stable regularities: the first split prime $q(\Delta)$ is about $2L$; the median of $\Lone$ over block discriminants is about $0.31$, against about $0.5$ for all discriminants that pass the local conditions; and the principal form ($a=1$) never occurs. The last fact has a simple reason: if a prime $p$ divides $a$, then $b^2\equiv\Delta\pmod p$, so $p$ is not inert. Good discriminants have all small primes inert, so $a$ must be built from primes $\ge q(\Delta)$; and the principal form has its vertex near $|\Delta|/4$, which is far too high.
+
+\subsection{Guaranteed blocks}
+
+\begin{table}[t]
+\centering\small
+\caption{All guaranteed (Type I) blocks of length $G\ge16$ with $|\Delta|\le6\cdot10^9$, both signs. Every value is below $\qs^2$. Euler family entries are marked E.}\label{tab:typeI}
+\begin{tabular}{@{}rrllrrl@{}}
+\toprule
+$G$ & $\Delta$ & Polynomial & $n$ & $\qs$ & max & Family\\
+\midrule
+40 & $-163$ & $n^2+n+41$ & $0..39$ & 41 & 1601 & E\\
+40 & $-652$ & $4n^2+2n+41$ & $-20..19$ & 41 & 1601 & E, $t=2$\\
+27 & $-1467$ & $9n^2+3n+41$ & $-13..13$ & 41 & 1601 & E, $t=3$\\
+24 & $-13203$ & $9n^2+3n+367$ & $-12..11$ & 41 & 1627 & E, $t=9$\\
+21 & $-232$ & $2n^2+29$ & $-20..0$ & 29 & 829 & $h=2$\\
+21 & $-12252$ & $24n^2+18n+131$ & $-10..10$ & 53 & 2711 & $\Delta_0=-3063$, $t=2$, $h=16$\\
+20 & $-2608$ & $4n^2+163$ & $-19..0$ & 41 & 1607 & E, $t=4$\\
+20 & $-2608$ & $16n^2+4n+41$ & $-10..9$ & 41 & 1601 & E, $t=4$\\
+20 & $-2608$ & $16n^2+12n+43$ & $-10..9$ & 41 & 1523 & E, $t=4$\\
+18 & $21188$ & $-8n^2+6n+661$ & $-8..9$ & 41 & 661 & hump, $\Delta_0=5297$\\
+17 & $1592$ & $2n^2-199$ & $-27..-11$ & 37 & 1259 & slope\\
+16 & $-67$ & $n^2+n+17$ & $0..15$ & 17 & 257 & $h=1$\\
+16 & $-268$ & $4n^2+2n+17$ & $-8..7$ & 17 & 257 & $\Delta_0=-67$, $t=2$\\
+16 & $-4075$ & $25n^2+5n+41$ & $-8..7$ & 41 & 1601 & E, $t=5$\\
+16 & $-4075$ & $25n^2+15n+43$ & $-8..7$ & 41 & 1523 & E, $t=5$\\
+16 & $-10432$ & $4n^2+4n+653$ & $-16..-1$ & 41 & 1613 & E, $t=8$\\
+16 & $-41728$ & $16n^2+8n+653$ & $-8..7$ & 41 & 1613 & E, $t=16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:typeI}
+Among all quadratic polynomials with $|\Delta|\le6\cdot10^{9}$, the guaranteed blocks of length $\ge16$ are exactly the $17$ blocks of \cref{tab:typeI}. Eleven of them belong to the Euler family; outside it the longest guaranteed block has length $21$.
+\end{proposition}
+
+This is a computational result; the census used the discrete bounds of \cref{lem:region} and was repeated after they were corrected, with the same list. By \cref{lem:guar}, a guaranteed block of length $G\ge 16$ needs $\qs^2>\tfrac14\big(15-\tfrac1{15}\big)\sqrt{|\Delta|}$, that is
+\begin{equation}\label{eq:burgess}
+q(\Delta)\ \ge\ \qs(f)\ >\ 1.93\,|\Delta|^{1/4}.
+\end{equation}
+Unconditionally, the least prime quadratic residue is only known to be $\ll|\Delta|^{1/4+\varepsilon}$, with an ineffective constant, through Burgess' bounds~\cite{Burgess1962}. The exponent $1/4$ in~\eqref{eq:burgess} is exactly the Burgess exponent. So proving unconditionally that \cref{tab:typeI} is complete amounts to beating the Burgess barrier for the least split prime, or making the constant explicit and below $1.93$. Under a bound of the form $q(\Delta)\le C(\log|\Delta|)^2$ with $C\le1.06$ for $|\Delta|>6\cdot10^9$, \cref{lem:guar} gives $G\le 15$ beyond the census, and the list is complete. I could not find such an explicit bound in the literature; only asymptotic results under GRH are known. In this sense the question ``are there more formulas like Euler's?'' runs into one of the central difficulties of analytic number theory.
+
+%======================================================================
+\section{Heuristics: why \texorpdfstring{$L(1,\chi)$}{L(1,chi)} matters}\label{sec:heur}
+
+For a fixed irreducible $f$, the Bateman--Horn heuristic~\cite{BatemanHorn1962} says that $f(n)$ is prime with probability about $C_f/\log f(n)$, where
+\[
+C_f=\prod_p\frac{1-\omega_f(p)/p}{1-1/p},\qquad \omega_f(p)=\#\{n\bmod p:\ p\mid f(n)\}.
+\]
+For quadratics $\omega_f(p)=1+\chi_\Delta(p)$ when $p\nmid 2a\Delta$, so $C_f$ equals $1/\Lone$ up to a factor of order one from finitely many primes. A block of length $L$ needs $L$ such events at once, so its probability is roughly
+\[
+\Pr(\text{block})\approx\Big(\frac{c}{\Lone\,\log X}\Big)^{L}.
+\]
+Since $\Lone$ enters to the power $L$, halving it gains a factor of about $2^L$. All long blocks I know have $\Lone$ between $0.20$ and $0.41$ (\cref{tab:records}).
+
+\Cref{fig:lfun} shows $L(1,\chi_D)$ for negative fundamental discriminants up to $10^6$. The running minimum decreases in steps: it equals $0.2459$ from $D=-163$ (Euler) until $|D|\approx10^5$ and reaches its minimum $0.1988$ at $D=-991027$, the discriminant of the block of length $37$. The dashed curves are Littlewood's conditional bounds~\cite{Littlewood1928}; Granville and Soundararajan~\cite{GranvilleSound2003} describe the true extremes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/lfunction.pdf}
+\caption{$L(1,\chi_D)$ for negative fundamental discriminants $|D|\le10^6$ (Euler products over primes up to $3\cdot10^4$). Grey: a random sample; solid: running maximum and minimum; dashed: the asymptotic GRH bounds $2e^\gamma\log\log|D|$ and $\pi^2/(12e^\gamma\log\log|D|)$.}\label{fig:lfun}
+\end{figure}
+
+\paragraph{The trade-off.} Extreme discriminants are not automatically better. A smaller $\Lone$ requires a larger $|\Delta|$, and by \cref{lem:region} the height of a block is at least about $(L-1)\sqrt{|\Delta|}/2$. The chance that a single value is prime is proportional to $1/(\Lone\log X)$, so the relevant quantity is the product $\Lone\log X$ (smaller is better). For $L=41$ and the best discriminant of each size it is about
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$|\Delta|$ & $10^6$ & $10^9$ & $10^{12}$ & $10^{16}$\\
+$\min\Lone\cdot\log X$ & $1.97$ & $2.0$ & $2.3$ & $2.7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(the last three columns use conjectural extreme values of $\Lone$). The minimum of $\Lone$ decreases only like $1/\log\log|\Delta|$, while the height grows like $\sqrt{|\Delta|}$, so the best discriminant gets \emph{worse} as $|\Delta|$ grows. A direct experiment agrees: for the $141$ discriminants with the smallest $\Lone$ among $|\Delta|\le10^6$ ($0.199\le\Lone\le0.26$) I searched all forms up to height $10^9$ and found only the known blocks of lengths $37$ and $35$.
+
+\paragraph{Counting blocks.} For the family of all quadratics there is a theorem. Normalise a window to $n=0,\dots,k$ and write $f(n)=a\,n(n-k)+Bn+c$. The values $\psi_j(a,B,c)=j(j-k)a+jB+c$, $j=0,\dots,k$, are pairwise non-proportional linear forms in $(a,B,c)$, so the Green--Tao--Ziegler theorem on linear equations in primes~\cite{GreenTao2010,GTZ2012} applies.
+
+\begin{theorem}\label{thm:count}
+Fix $L\ge3$ and let $N_L(X)$ be the number of triples $(a,B,c)$ with $B>0$ such that $\psi_0,\dots,\psi_k$ are primes in $[3,X]$. Then
+\[
+N_L(X)=\big(\gamma_L\,\mathfrak S_L+o(1)\big)\frac{X^3}{(\log X)^{L}},\qquad
+\mathfrak S_L=\prod_p\frac{A_p(L)/p^3}{(1-1/p)^{L}},
+\]
+where $\gamma_L$ is the volume of $\{(a,B,c)\in\mathbb R^3: B>0,\ 0\le\psi_j\le1\ \forall j\}$ and, with $r=\min(L,p)$ the number of distinct forms modulo $p$,
+\[
+A_p(L)=p^3-r\,p^2+\binom r2 p-\binom{r-1}2 .
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+The theorem of Green and Tao~\cite{GreenTao2010}, completed by Green, Tao and Ziegler~\cite{GTZ2012}, gives the asymptotic for a system of pairwise non-proportional affine-linear forms over a convex body, with the local factors $\beta_p=\mathbb E_{x\in(\Z/p)^3}\prod_j\Lambda_p(\psi_j(x))$. Modulo $p$ the $r$ distinct forms define $r$ planes through the origin; any two meet in a line and any three only at the origin. Inclusion--exclusion gives the number $A_p(L)$ of points avoiding all planes, and $\beta_p=(A_p/p^3)(1-1/p)^{-L}$.
+\end{proof}
+
+Triples with repeated values and triples from the Euler family number $O(X^{5/2})$ and $O(X^{3/2})$, so $N_L(X)$ also counts non-Euler blocks asymptotically. In particular there are infinitely many non-Euler blocks of every length, including $41$, but the theorem says nothing useful about the height of the first one. At accessible heights the asymptotic undercounts badly. Replacing $\log X$ by $\log(X/5)$ makes it agree with complete censuses within a factor of about three: $L=24$, $X=10^5$: $395$ predicted, $288$ found; $L=30$, $X=3\cdot10^5$: $23$ against $38$; $L=37$, $X=76991$: $1.3$ against $1$. The correction was fitted to these data, so this is a consistency check rather than an independent prediction.
+
+%======================================================================
+\section{The search program}\label{sec:algorithm}
+
+The program \qgen{} (C\texttt{++}17, multithreaded) enumerates candidate polynomials by discriminant. I describe its main mode, \texttt{search}, which finds \emph{all} blocks of length $\ge L$ whose values lie in $(T,X]$ with $T=2L+1$ by default.
+
+\begin{enumerate}
+\item \textbf{Discriminants.} Admissible $\Delta$ satisfy the local conditions of \cref{lem:local,lem:dist}: no split prime $p\le L$; for $p\mid\Delta$, $p\le L$, the prime must divide $a$ and $b$; $\Delta\equiv5\pmod8$ or $4\mid\Delta$; $\Delta$ is not a square and not of the form $-163t^2$. The conditions for $p\le19$ are built into a wheel, so most discriminants are never touched. The range of $|\Delta|$ comes from \cref{lem:region}.
+\item \textbf{Leading coefficients.} For each $\Delta$ the admissible $u=|a|$ are products of the ramified small primes and of integers without prime factors $\le L$; for each odd prime $p\in(L,T]$ with two roots, the root difference $\sqrt\Delta\,a^{-1}\bmod p$ must leave a gap of length $L$ (\cref{lem:local}). The geometric bounds restrict $u$ to at most three intervals per $\Delta$.
+\item \textbf{Middle coefficients.} The solutions $b$ of $b^2\equiv\Delta\pmod{4u}$ are computed from precomputed square roots modulo prime powers and the Chinese remainder theorem; then $c=(b^2-\Delta)/(4a)$.
+\item \textbf{Sieve.} For each form, the integer intervals where $T<f(n)\le X$ are computed exactly. They are cut at the roots of $f$ modulo every prime $p\in(L,\sqrt X]$ and at the axis of symmetry (\cref{lem:dist}). Every value in a surviving segment of length $\ge L$ is prime, since it is at most $X$ and has no prime factor $\le\sqrt X$.
+\item \textbf{Extension.} Each segment is extended in both directions while the values stay prime and distinct, using a deterministic Miller--Rabin test for 64-bit integers.
+\end{enumerate}
+
+Blocks containing a value $\le T$ are found by a separate mode, \texttt{anchor}, which enumerates polynomials through a small prime value directly. The combination \texttt{all} finds every block with values $\le X$.
+
+\paragraph{Independent census.} The mode \texttt{census} implements a different algorithm, proposed by ChatGPT. It enumerates windows $f(n)=a\,n(n-k)+Bn+c$, $n=0..k$, by the axis $B=f(k)-f(0)$. For each $B$ it builds bit masks of pairs of positions $(i,k-i)$, because $f(k-i)-f(i)=(k-2i)B$ does not depend on $a$ and $c$; intersecting a few masks leaves very few candidates, which are checked against a bit table of primes. No probabilistic test is used. The mode \texttt{compare} runs \texttt{search} and \texttt{census} on the same region and compares the sets of windows.
+
+\paragraph{Targeted search.} The mode \texttt{top} processes only the best $P\%$ of admissible discriminants according to a \emph{window score}
+\[
+S(\Delta)=\sum_{L<p\le 400}\log \sigma_p(\Delta),
+\]
+where $\sigma_p(\Delta)=\rho_p/(1-1/p)^{L}$ and $\rho_p$ is the proportion of starting points modulo $p$ for which a window of length $L$ avoids all roots of $f$ modulo $p$ (for split $p$, averaged over the possible root differences). Thus $S$ is the logarithm of a truncated singular series. In a calibration at $L\ge30$ and $X=3\cdot10^6$, the top $1\%$ of discriminants contained $63\%$ of all blocks and the top $3\%$ contained $83\%$. A two-stage ranking by the pair $(\Delta,a)$ was also implemented; in a calibration on the servers it found fewer blocks in more time.
+
+\paragraph{Validation.} \qgen{} has a self-test with ten checks. Among them: $614$ blocks for $L=16$, $X=10^4$ and $19\,032$ blocks for $L=8$, $X=3000$, both equal to the output of an independent brute-force program that enumerates all triples $(a,b,c)$ without number theory; agreement of \texttt{search} and \texttt{census} for $(L,X)=(8,3000)$, $(16,10^4)$, $(24,10^5)$, and, in earlier runs, $(22,2\cdot10^4)$ and $(30,3\cdot10^5)$; and the records of lengths $37$ and $39$. An early version lost $74$ of the $19\,032$ blocks at $L=8$, all with $\Delta>0$; this is how the error in the bounds was found and fixed.
+
+%======================================================================
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering\small
+\caption{Non-Euler blocks of length $\ge34$ found in this project. $\gamma$: number of guaranteed values. $h$ and $\Lone=\pi h/\sqrt{|\Delta|}$ are computed by counting reduced forms.}\label{tab:records}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}rlrrrrrrl@{}}
+\toprule
+$L$ & Polynomial & $n$ & $\Delta$ & height & $\qs$ & $\gamma$ & $h$ & $\Lone$\\
+\midrule
+39 & $32502n^2+27120n+1048129$ & $-27..11$ & $-135529660632$ & 24009847 & 89 & 0 & 48296 & 0.4121\\
+37 & $193n^2+75n+1291$ & $-20..16$ & $-991027$ & 76991 & 41 & 3 & 63 & 0.1988\\
+35 & $43n^2+21n+1297$ & $-28..6$ & $-222643$ & 34421 & 43 & 7 & 33 & 0.2197\\
+35 & $557n^2+451n+263023$ & $-5..29$ & $-585811843$ & 744539 & 109 & 0 & -- & --\\
+34 & $514n^2+322n+257$ & $-11..22$ & $-424708$ & 256117 & 73 & 6 & 64 & 0.3085\\
+34 & $-3n^2+3n+675299$ & $-466..-433$ & $8103597$ & 111533 & 61 & 0 & -- & --\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.95\textwidth}{\footnotesize Shifted to start at $n=0$: $L=39$: $32502n^2-1727988n+24009847$, $0\le n\le38$; $L=37$: $193n^2-7645n+76991$, $0\le n\le36$; $L=35$: $43n^2-537n+2971$, $0\le n\le34$ (Brox's form).}
+\end{table}
+
+\subsection{The block of length 39}
+
+\begin{theorem}\label{thm:39}
+The $39$ values of
+\[
+f(n)=32502\,n^2+27120\,n+1048129,\qquad -27\le n\le 11,
+\]
+are pairwise distinct positive primes. Equivalently, $32502n^2-1727988n+24009847$ takes $39$ distinct positive prime values for $0\le n\le38$. The discriminant $\Delta=-135529660632=-2^3\cdot3\cdot1223\cdot4617391$ is fundamental and not of the form $-163t^2$. The neighbouring values $f(-28)=3659\cdot7043$ and $f(12)=2243\cdot2699$ are composite.
+\end{theorem}
+\begin{proof}
+Direct computation; the values are listed in \cref{app:values} and the script of \cref{sec:repro} checks them by trial division. Distinctness follows from \cref{lem:dist}: $-b/a=-27120/32502$ is not an integer.
+\end{proof}
+
+The values range from $f(0)=1048129$ to $f(-27)=24009847$. Every prime $5\le p\le83$ is inert, and $3$ is ramified with $3\mid a$, $3\mid b$, $3\nmid c$; so the first prime dividing a value is $\qs=89$. All values exceed $89^2=7921$, so the block is of Type III: no value is prime ``for free''. Its $\Lone=0.4121$ is not extreme. What makes the block possible is the position of the roots modulo the split primes relative to the window, which is exactly what the window score measures. The roots modulo $89$ are $n\equiv22$ and $n\equiv58$; the longer gap between them gives the bound $L\le52$ for this polynomial. The sub-window $-26\le n\le11$ gives $H(38)\le22\,314\,361$.
+
+\subsection{The block of length 37 and minimal heights}
+
+The block $193n^2+75n+1291$, $-20\le n\le16$, has height $76991$ and is the longest block of this polynomial (\cref{sec:structure}). Its discriminant $-991027$ has the smallest $L(1,\chi_D)$ among all negative fundamental discriminants with $|D|\le10^6$ (\cref{fig:lfun}).
+
+\begin{theorem}\label{thm:heights}
+$H(34)=32077$, $H(35)=34421$, $H(36)=69539$ and $H(37)=76991$. The lowest blocks are windows of $43n^2-537n+2971$ (lengths $34$, $35$) and of $193n^2+75n+1291$ (lengths $36$, $37$).
+\end{theorem}
+
+These values were obtained with \texttt{census} and, independently, with a separate census program written by ChatGPT; \texttt{search} and \texttt{all} reproduce them. \Cref{tab:heights} also gives the number of windows of nearby lengths.
+
+\begin{table}[t]
+\centering\small
+\caption{Minimal heights and the number of non-Euler windows with height $\le10^6$.}\label{tab:heights}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & $H(L)$ & windows with height $\le10^6$ & distinct polynomials\\
+\midrule
+32 & 27647 & 26 & 8\\
+33 & 29819 & 18 & 8\\
+34 & 32077 & 10 & 5\\
+35 & 34421 & 5 & 3\\
+36 & 69539 & 2 & 1\\
+37 & 76991 & 1 & 1\\
+38 & $>10^{7}$, $\le 22\,314\,361$ & 0 & 0\\
+39 & $\le24\,009\,847$ & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An exhaustive bound}
+
+\begin{theorem}\label{thm:1e7}
+There is no non-Euler block of length $\ge38$ whose values are all at most $10^7$.
+\end{theorem}
+
+The proof is a computation with \qgen{} in mode \texttt{all} for $L=38$, $X=10^7$ ($T=77$). The negative discriminants were processed with an early version of the program, whose error affected only $\Delta>0$ (\cref{lem:region}). The positive discriminants and the search for blocks containing a value $\le77$ were recomputed with version~7 for this paper.\footnote{\RECHECKNOTE} About $6\cdot10^{9}$ forms were sieved. An independent census by the axis-$B$ algorithm confirms that there is no block of length $38$ with height $\le3.6\cdot10^6$, for both signs of $\Delta$. Together with \cref{thm:39}, $10^7<H(38)\le 2.24\cdot10^7$.
+
+%======================================================================
+\section{Computational campaigns}\label{sec:campaigns}
+
+\paragraph{Hardware.} The early computations ran on a laptop (Intel Core i5-12450H, 8 threads, Windows~11). Later my friend Roman rented machines on the vast.ai marketplace: first one with $90$ hardware threads, then one with $180$ threads (two AMD EPYC 7K62 processors), about $10$ and $20$ times faster than the laptop. \Cref{tab:campaigns} lists the main campaigns.
+
+\paragraph{Program versions.} \qgen{} went through seven versions. They added speed (enumeration of $b$ through square roots modulo $4u$, wheels for small primes) and rigour (the corrected bounds of \cref{lem:region}, the independent census, the comparison mode). The error in the early bounds affected only $\Delta>0$; the corresponding part of \cref{thm:1e7} was recomputed with version~7.
+
+\paragraph{Course of the search.} An exhaustive search at height $3\cdot10^5$ produced the block of length $37$. The exhaustive search for length $\ge38$ up to $10^7$ (several hours on the laptop) found nothing. The targeted mode then found the block of length $39$ on 28 November 2026, in a $65$-minute run at height $4\cdot10^{7}$ over the top $1\%$ of discriminants. The searches for length $41$ on the servers sieved about $2.5\cdot10^{11}$ quadratic forms on the first machine alone, without result. They were paused in early December 2026 because of their cost.
+
+\begin{table}[t]
+\centering\small
+\caption{Search campaigns for blocks of length $\ge38$ and $\ge41$. ``Top $P\%$'' refers to the window score of \cref{sec:algorithm}; ``cloud'' is the container used to prepare this paper.}\label{tab:campaigns}
+\begin{tabularx}{\textwidth}{@{}llrlX@{}}
+\toprule
+Machine & $L$ & $X$ & Selection & Result\\
+\midrule
+laptop, 8 threads & 38 & $10^7$ & all $\Delta$ (exhaustive) & none (\cref{thm:1e7})\\
+laptop, 8 threads & 38 & $4\cdot10^7$ & top 1\% & \textbf{block of length 39} (65 min)\\
+laptop, 8 threads & 41 & $10^8$ & top 1\% & none\\
+server, 90 threads & 41 & $3\cdot10^8$ & top 1\%, $|\Delta|\le10^{13}$ & none ($\approx 2000$\,s per $2\cdot10^{12}$ of $|\Delta|$)\\
+server, 90 threads & 41 & $10^9$ & top 1\%, $|\Delta|\le2\cdot10^{12}$ & none ($11\,500$\,s)\\
+server, 180 threads & 41 & $3\cdot10^8$ & top 1\%, $10^{13}<|\Delta|\le5\cdot10^{13}$ & none\\
+server, 180 threads & 41 & $3\cdot10^8$ & top 1--3\%, $|\Delta|\le10^{13}$ & none\\
+server, 180 threads & 41 & $6\cdot10^8$ & top 1\%, $|\Delta|\le4\cdot10^{13}$ & started, then paused\\
+cloud, 2 threads & 33 & $10^9$ & 141 most extreme $\Delta$, $|\Delta|\le10^6$ & only the known 37 and 35\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Why no block of length 41 has been found yet}\label{sec:why}
+
+By \cref{thm:count}, non-Euler blocks of length $41$ exist, in fact infinitely many. The question is how high the first ones lie and how much of the search space has been covered.
+
+\paragraph{Expected number.} Combining \cref{thm:count} with the empirical correction $\log X\to\log(X/5)$ gives the expected number $N_{41}(X)$ of non-Euler blocks of length $41$ with height $\le X$ shown in \cref{tab:why}. The model was calibrated on lengths $\le37$ and is uncertain by a factor of about three in either direction.
+
+\paragraph{Coverage so far.} The searches did not cover all discriminants. Let $r=|\Delta|k^2/(4X^2)$ compare the discriminant of a block with the largest one allowed at its height $X$ (\cref{lem:region}). Empirically, blocks have median $r\approx0.05$, and about $85\%$ have $r\le0.2$. The campaigns at height $3\cdot10^8$ covered the top $1\%$ of discriminants up to $|\Delta|=5\cdot10^{13}$ ($r\approx0.22$) and the band between the top $1\%$ and $3\%$ for $|\Delta|\le10^{13}$. Since the top $1\%$ holds about $63\%$ of the blocks and the top $3\%$ about $83\%$, these campaigns would catch roughly $60\%$ of the blocks of length $41$ below $3\cdot10^8$, that is about $0.6\cdot0.9\approx0.55$ blocks on average. The probability of having found at least one is therefore about $1-e^{-0.55}\approx42\%$, or between about $15\%$ and $80\%$ within the model uncertainty. Not finding one is the more likely outcome.
+
+\paragraph{Cost.} The cost grows much faster than the expected yield. At a fixed range of $|\Delta|$ the running time grows like $X^{3/2}$: each $10^{12}$ of $|\Delta|$ took about $1000$\,s on $90$ threads at $X=3\cdot10^8$ and about $5700$\,s at $X=10^9$. The relevant range of $|\Delta|$ grows like $X^2$, so the total cost grows like $X^{3.5}$, while $N_{41}(X)$ grows roughly linearly at these heights. \Cref{tab:why} gives the cost of a complete top-$1\%$ campaign in hours of the $180$-thread server, and the probability that this new work finds a block.
+
+\begin{table}[t]
+\centering\small
+\caption{Expected number $N_{41}(X)$ of non-Euler blocks of length $41$ with height $\le X$ (uncertain by a factor of about three), the cost of a complete top-$1\%$ campaign up to height $X$ in hours of the $180$-thread server, and the probability that the work not yet done finds a block.}\label{tab:why}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$X$ & $3\cdot10^8$ & $6\cdot10^8$ & $10^9$ & $2\cdot10^9$\\
+\midrule
+$N_{41}(X)$ & $0.9$ & $1.5$ & $2.3$ & $4.6$\\
+cost (server hours) & done & $\approx70$ & $\approx420$ & $\approx4800$\\
+probability of success of the new work & -- & $\approx30\%$ & $\approx60\%$ & $\approx90\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Extreme discriminants do not help.} As explained in \cref{sec:heur}, the discriminants with the smallest $\Lone$ are exhausted at small $|\Delta|$ and lose at large $|\Delta|$, where the values become too large. What works is the opposite: many good, but not extreme, discriminants at a suitable height. The block of length $39$, with $\Lone=0.41$, is an example.
+
+\paragraph{Outlook.} The search splits into independent pieces, and every result is easy to verify, which makes it well suited to volunteer computing in the spirit of PrimeGrid. Its inner loop, sieving values below $2^{32}$ and testing them for primality, is also well suited to GPUs, and a GPU port could reduce the cost per block substantially. I would be glad to collaborate with anyone interested.
+
+%======================================================================
+\section{Reproducibility}\label{sec:repro}
+
+The repository that accompanies this paper contains:
+\begin{itemize}
+\item \texttt{src/qgen.cpp} (version 7) and \texttt{src/bf.cpp} (brute force for validation);
+\item \texttt{verify/verify\_blocks.py}, an independent script in pure Python that checks all blocks of \cref{tab:records,tab:typeI} by trial division, with an optional second check by SymPy;
+\item tables of results, summary statistics of the server runs, and the exact commands of all campaigns.
+\end{itemize}
+Typical commands:
+\begin{verbatim}
+g++ -O3 -march=native -std=c++17 -pthread src/qgen.cpp -o qgen
+./qgen selftest
+./qgen check 32502 27120 1048129
+./qgen census --L 37 --X 100000          # H(37) = 76991
+./qgen all --L 38 --X 10000000           # no block >= 38 below 1e7
+python3 verify/verify_blocks.py
+\end{verbatim}
+The self-test takes a few seconds; the search behind \cref{thm:1e7} takes several hours on a laptop.
+
+%======================================================================
+\section{Use of AI assistants}\label{sec:ai}
+
+AI assistants played a substantial role in this project, and I describe it here for transparency. ChatGPT (OpenAI) took part in the early exploration, proposed the axis-$B$ census, wrote an independent census program, found the counterexamples to the first geometric bounds, and checked many formulas. Claude (Anthropic) worked on the theory (the classification, the lemmas, the connection with $\Lone$ and Burgess' bound), wrote and reviewed most of \qgen, ran experiments, searched the literature, and helped me prepare this paper. Devin fixed a stack-alignment crash of the Windows build. I directed the project, ran the computations, made the decisions and checked the results. All theorems in \cref{sec:results} are computational and can be verified independently with the published code; all mathematical arguments were checked by me and by more than one assistant, but any remaining errors are mine.
+
+\section*{Acknowledgements}
+I thank my friend Roman for renting the servers at his own expense, and the authors of the papers and web pages cited here, which made it possible to place these results in context.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Values of the block of length 39}\label{app:values}
+
+For $n=-27,\dots,11$ the values of $32502n^2+27120n+1048129$ are
+\begin{quote}\small
+24009847, 22314361, 20683879, 19118401, 17617927, 16182457, 14811991, 13506529, 12266071, 11090617, 9980167, 8934721, 7954279, 7038841, 6188407, 5402977, 4682551, 4027129, 3436711, 2911297, 2450887, 2055481, 1725079, 1459681, 1259287, 1123897, 1053511, 1048129, 1107751, 1232377, 1422007, 1676641, 1996279, 2380921, 2830567, 3345217, 3924871, 4569529, 5279191.
+\end{quote}
+For $n=-20,\dots,16$ the values of $193n^2+75n+1291$ are
+\begin{quote}\small
+76991, 69539, 62473, 55793, 49499, 43591, 38069, 32933, 28183, 23819, 19841, 16249, 13043, 10223, 7789, 5741, 4079, 2803, 1913, 1409, 1291, 1559, 2213, 3253, 4679, 6491, 8689, 11273, 14243, 17599, 21341, 25469, 29983, 34883, 40169, 45841, 51899.
+\end{quote}
+
+\end{document}
