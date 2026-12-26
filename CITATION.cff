@@ -6,8 +6,8 @@ authors:
     given-names: Igor
     affiliation: "Independent researcher, Yerevan, Armenia"
     email: isidmymail@gmail.com
-date-released: 2026-12-06
-version: "1.1"
+date-released: 2026-12-25
+version: "1.3"
 doi: 10.5281/zenodo.24885443
 repository-code: "https://github.com/MrIsid/quadratic-prime-blocks"
 url: "https://doi.org/10.5281/zenodo.24885443"

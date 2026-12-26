@@ -209,7 +209,7 @@ The Euler family contains $E(n)=n^2+n+41$ and also $E(2n)$ and $E(3n)$ (discrimi
 
 \subsection{Classification}
 
-The guarantee zone of \cref{lem:zone} suggests splitting the values of a block into those that are prime ``for free'' (below $\qs^2$) and those that are prime by luck. Let $\lambda$ be the number of values $\ge\qs(f)^2$ and $\gamma=(L-\lambda)/L$ the \emph{guaranteed share}.
+The guarantee zone of \cref{lem:zone} suggests splitting the values of a block into those that are prime ``for free'' (below $q^{*2}$) and those that are prime by luck. Let $\lambda$ be the number of values $\ge\qs(f)^2$ and $\gamma=(L-\lambda)/L$ the \emph{guaranteed share}.
 \begin{itemize}
 \item \textbf{Type I (guaranteed):} $\gamma=1$. Only algebra holds the block together. Examples: Euler, $2n^2+29$, $24n^2+18n+131$.
 \item \textbf{Type II (mixed):} $0<\gamma<1$. Example: $193n^2+75n+1291$ ($3$ guaranteed values, $34$ lucky ones).
@@ -223,7 +223,7 @@ About $15\,000$ blocks of lengths $16$--$32$ (exhaustive searches at heights $10
 
 \begin{table}[t]
 \centering\small
-\caption{All guaranteed (Type I) blocks of length $G\ge16$ with $|\Delta|\le6\cdot10^9$, both signs. Every value is below $\qs^2$. Euler family entries are marked E.}\label{tab:typeI}
+\caption{All guaranteed (Type I) blocks of length $G\ge16$ with $|\Delta|\le6\cdot10^9$, both signs. Every value is below $q^{*2}$. Euler family entries are marked E.}\label{tab:typeI}
 \begin{tabular}{@{}rrllrrl@{}}
 \toprule
 $G$ & $\Delta$ & Polynomial & $n$ & $\qs$ & max & Family\\
@@ -253,7 +253,7 @@ $G$ & $\Delta$ & Polynomial & $n$ & $\qs$ & max & Family\\
 Among all quadratic polynomials with $|\Delta|\le6\cdot10^{9}$, the guaranteed blocks of length $\ge16$ are exactly the $17$ blocks of \cref{tab:typeI}. Eleven of them belong to the Euler family; outside it the longest guaranteed block has length $21$.
 \end{proposition}
 
-This is a computational result; the census used the discrete bounds of \cref{lem:region} and was repeated after they were corrected, with the same list. By \cref{lem:guar}, a guaranteed block of length $G\ge 16$ needs $\qs^2>\tfrac14\big(15-\tfrac1{15}\big)\sqrt{|\Delta|}$, that is
+This is a computational result; the census used the discrete bounds of \cref{lem:region} and was repeated after they were corrected, with the same list. By \cref{lem:guar}, a guaranteed block of length $G\ge 16$ needs $q^{*2}>\tfrac14\big(15-\tfrac1{15}\big)\sqrt{|\Delta|}$, that is
 \begin{equation}\label{eq:burgess}
 q(\Delta)\ \ge\ \qs(f)\ >\ 1.93\,|\Delta|^{1/4}.
 \end{equation}
@@ -474,7 +474,7 @@ probability of success of the new work & -- & $\approx30\%$ & $\approx60\%$ & $\
 
 The repository that accompanies this paper, \url{https://github.com/MrIsid/quadratic-prime-blocks}, is archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.24885443}{10.5281/zenodo.24885443}. It contains:
 \begin{itemize}
-\item \texttt{src/qgen.cpp} (version 7) and \texttt{src/bf.cpp} (brute force for validation);
+\item \texttt{src/qgen.cpp} and \texttt{src/bf.cpp} (brute force for validation). All computations in this paper were done with version~7, kept unchanged in \texttt{src/archive/qgen\_v7.cpp}; version~8 in \texttt{src/qgen.cpp} is about three times faster and produces identical output, which \texttt{tests/compare\_v7\_v8.sh} checks;
 \item \texttt{verify/verify\_blocks.py}, an independent script in pure Python that checks all blocks of \cref{tab:records,tab:typeI} by trial division, with an optional second check by SymPy;
 \item tables of results, summary statistics of the server runs, and the exact commands of all campaigns.
 \end{itemize}
