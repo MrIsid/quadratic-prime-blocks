@@ -727,7 +727,7 @@ static int runPlan(int Lr, I Xr, I Tr, int TH, double beta, I nsamp, I ntime, U 
   // 2) importance sample of admissible D
   vector<vector<PSmp>> part(TH); vector<double> drawsT(TH,0); I per=(nsamp+TH-1)/TH;
   for(int t=0;t<TH;t++) pool.emplace_back([&,t]{ mt19937_64 rng(seed+1000003ULL*(U)(t+1)); uniform_real_distribution<double> u01(0,1); auto& v=part[t]; double dr=0;
-    while((I)v.size()<per){ dr++; int neg=(int)(rng()&1); double Mmax= neg? (double)DnegMax : (double)DposMax; double lr=log(Mmax/3.0);
+    while((I)v.size()<per){ if(v.empty() && dr>=2e7) break; dr++; int neg=(int)(rng()&1); double Mmax= neg? (double)DnegMax : (double)DposMax; double lr=log(Mmax/3.0);
       double m = (u01(rng)<0.5)? 3.0+u01(rng)*(Mmax-3.0) : 3.0*exp(u01(rng)*lr);
       I mi=(I)m; if(mi<3) mi=3; if(mi>(I)Mmax) mi=(I)Mmax; I D= neg? -mi : mi;
       if(!admissibleD(D)) continue;
@@ -736,6 +736,7 @@ static int runPlan(int Lr, I Xr, I Tr, int TH, double beta, I nsamp, I ntime, U 
     drawsT[t]=dr; });
   for(auto& th:pool) th.join(); pool.clear();
   vector<PSmp> S; double draws=0; for(int t=0;t<TH;t++){ S.insert(S.end(),part[t].begin(),part[t].end()); draws+=drawsT[t]; }
+  if(S.empty()){ fprintf(stderr,"error: plan found no admissible D for these L, X, T; use a larger X\n"); return 1; }
   for(auto& s:S) s.w/=draws;                     // now sum of w over a set = estimated number of admissible D in it
   // 3) processD cost on a subsample stratified by sign, score and r (the cost of a D depends on r: for D<0 the
   //    range of |a| shrinks like sqrt(1-r)); within a cell the plain mean is used
