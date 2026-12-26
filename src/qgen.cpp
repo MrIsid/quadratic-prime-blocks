@@ -959,6 +959,7 @@ int main(int argc,char**argv){
     string sg=kv.count("sign")?kv["sign"]:"both"; bool ng=sg!="pos", ps2=sg!="neg"; I dmax=gi("dmax",0); if(dmax<=0){ fprintf(stderr,"deep: need --dmax (upper bound of |D| for phase 1)\n"); return 1; }
     return runDeep(Lr,Xr,gi("T",-1),(int)gi("threads",0),ng,ps2,gi("dmin",0),dmax,gi("K",10000),kv.count("list")?kv["list"]:string()); }
   if(mode=="plan"){ int Lr=(int)gi("L",0); I Xr=gi("X",0); if(Lr<8||Lr>60||Xr<=2*Lr+1){ fprintf(stderr,"plan: need --L 8..60 and --X (see: qgen help)\n"); return 1; }
+    { I Tv=gi("T",-1); if(Tv>=0 && (Tv<Lr+1||Xr<=Tv)){ fprintf(stderr,"need T >= L+1 and X > T\n"); return 1; } }
     return runPlan(Lr,Xr,gi("T",-1),(int)gi("threads",0),gd("beta",0.8),gi("sample",200000),gi("ntime",3000),(U)gi("seed",12345),gd("budget",0)); }
   if(mode=="compare"){ int Lr=(int)gi("L",0); I Xr=gi("X",0); if(Lr<8||Lr>60||Xr<=2*Lr+1){ fprintf(stderr,"compare: need --L 8..60 and --X (see: qgen help)\n"); return 1; }
     return runCompare(Lr,Xr,gi("T",-1),(int)gi("threads",0)); }
