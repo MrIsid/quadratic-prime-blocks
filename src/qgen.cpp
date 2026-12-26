@@ -781,7 +781,10 @@ static int runPlan(int Lr, I Xr, I Tr, int TH, double beta, I nsamp, I ntime, U 
   for(double B:budgets){ Best k=best(PK,B), s=best(PS,B); if(k.y<=0) continue;
     printf("  %12.4g | %6.1f%%  %6.3g  %-11lld %10.4f  %10.4g  %5.1f%%     | %6.1f%%  %6.3g  %8.4f | x%.2f%s\n",B/3600,100*k.y,k.rmax,(long long)k.dhi,k.thr,k.n,100*k.scan/B,100*s.y,s.rmax,s.thr,s.y>0?k.y/s.y:0.0,(budgetH>0&&fabs(B-budgetH*3600)<1e-9*B)?"  <- --budget":""); }
   printf("\n  yield = model share of ALL blocks of length >= L with values in (T,X] (all D); it is a heuristic estimate.\n");
-  printf("  run a row as:  qgen top --L %d --X %lld --rkey %g --score <key threshold> --dhi <dhi>  (split --dlo/--dhi into portions)\n",L,(long long)X,G);
+  printf("  run a row as:  qgen top --L %d --X %lld --rkey %.17g",L,(long long)X,G);
+  if(E!=0.001) printf(" --reps %.17g",E);
+  if(T!=2*L+1) printf(" --T %lld",(long long)T);
+  printf(" --score <key threshold> --dhi <dhi>  (split --dlo/--dhi into portions)\n");
   fflush(stdout); (void)sink; return 0;
 }
 
