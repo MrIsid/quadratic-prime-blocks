@@ -148,6 +148,7 @@ static void initTables(int L_, I X_, I T_, int PS){
   for(int p:primes){ if(p>L) break; smallp.push_back(p); }
   smallmask.assign(Umax+1,0); for(I u=1;u<=Umax;u++){ uint32_t m=0; for(size_t k=0;k<smallp.size();k++) if(u%smallp[k]==0) m|=1u<<k; smallmask[u]=m; }
   for(int p:primes){ if(p>T) break; if(p>L && p>2) gapp.push_back(p); }
+  if(gapp.size()>32){ fprintf(stderr,"error: T=%lld is too large: %zu primes in (L, T], at most 32 are supported; use a smaller T\n",(long long)T,gapp.size()); exit(1); }
   // веса прогноза: log локального множителя окна длины L для простых в (L, PS]
   for(int p:primes){ if(p>PS) break; if(p<=L||p==2) continue;
     double base=-L*log(1.0-1.0/p); double sp=0; for(int d=1;d<p;d++) sp+=max(d-L,0)+max(p-d-L,0); sp/=(double)p*(p-1);
