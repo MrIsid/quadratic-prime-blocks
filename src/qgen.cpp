@@ -134,6 +134,7 @@ static void initTables(int L_, I X_, I T_, int PS){
   Psieve=(int)sqrtl((long double)X); while((I)(Psieve+1)*(Psieve+1)<=X) Psieve++;
   // v4: дискретная граница |a|*(k^2-1)/4 <= X-T-1 (вещественная вершина может лежать между целыми)
   Umax=max<I>((I)ceill(4.0L*X/(Lm*Lm)), (I)floorl(4.0L*(X-T-1)/(Lm*Lm-1)))+4;
+  if(Umax>=(1LL<<31)){ fprintf(stderr,"error: Umax=%lld is too large (needs < 2^31); use a larger L or a smaller X\n",Umax); exit(1); }
   SQMAX=(int)min<I>(65521, max<I>(max<I>(max<I>(Psieve,T),PS),min<I>(Umax,40000)));
   int PM=(int)max<I>(SQMAX,Umax)+1; spf.assign(PM+1,0);
   for(int i=2;i<=PM;i++) if(!spf[i]){ primes.push_back(i); for(I j=i;j<=PM;j+=i) if(!spf[j]) spf[j]=i; }
@@ -155,7 +156,6 @@ static void initTables(int L_, I X_, I T_, int PS){
   for(size_t i=0;i<scP.size();i++){ int p=scP[i]; lsv[i].assign(p,-50.0f); double best=scRam[i];
     for(int d=1;d<p;d++){ double sv=(double)(max(d-L,0)+max(p-d-L,0))/p; if(sv>0){ lsv[i][d]=(float)(scIn[i]+log(sv)); best=max(best,(double)lsv[i][d]); } }
     scBest[i]=best; }
-  if(Umax>=(1LL<<31)){ fprintf(stderr,"error: Umax=%lld is too large (needs < 2^31); use a larger L or a smaller X\n",Umax); exit(1); }
   { vector<int> pix(Umax+1,-1); NPU=0; for(size_t i=0;i<primes.size()&&primes[i]<=Umax;i++){ pix[primes[i]]=(int)i; NPU=i+1; }
   rough.clear(); cOff.assign(Umax+2,0); comps.clear();
   for(I u=1;u<=Umax;u++){ cOff[u]=(uint32_t)comps.size();
