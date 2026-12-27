@@ -48,6 +48,15 @@ The known records also rank much higher by the key than by the score at their ow
 - The selftest has a new case: top 1 % with `--rkey 1.5` at L = 34, X = 3·10^5 finds all 5 runs of
   the complete search, while plain top 1 % finds 4.
 
+**Input checks (no effect on valid runs).**
+- The limit `Umax < 2^31` is checked before the tables are allocated, so an oversized `--X` stops
+  with the message instead of running out of memory.
+- `--T` with more than 32 primes in (L, T] is rejected in every mode. It used to overflow a
+  32-entry buffer in `processD` (in v7 as well); the default T = 2L + 1 was never affected.
+- `plan` checks `--T` like the search modes (T ≥ L + 1 and X > T), stops with a message when
+  there is no admissible D instead of sampling forever, and prints non-default `--reps` and `--T`
+  in the command it suggests.
+
 ## v8 (25 December 2026)
 
 Speed-up only. The output of v8 (every reported run and every counter of the `STATS` line) is
