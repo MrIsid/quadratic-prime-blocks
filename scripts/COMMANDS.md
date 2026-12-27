@@ -1,5 +1,21 @@
 # Exact commands of the campaigns
 
+## Planning a campaign with the joint key (qgen v8.1)
+
+```sh
+# 1. estimate costs on the machine that will run the campaign (about a minute at L = 41)
+qgen plan --L 41 --X 4000000000 --rkey 1.5 --budget 1000      # budget in thread-hours of this machine
+# 2. run the chosen row: same --rkey and key threshold in every portion, |D| <= dhi split into portions
+qgen top --L 41 --X 4000000000 --rkey 1.5 --score <key threshold> --dlo <lo> --dhi <hi>
+```
+
+The rows of `plan` give, for each budget, the bound `--dhi`, the key threshold, the number of
+selected discriminants, the share of the budget spent on scanning, and the model share of all
+blocks. Small |D| are searched almost exhaustively, so the cost per unit of |D| is highest near
+zero: split the range into portions of roughly equal cost, e.g. by decades of |D|.
+
+## Historical campaigns (qgen v7, no key)
+
 These are the `qgen` (version 7) invocations behind the campaigns in Table 5 of the paper.
 `--score` fixes the window-score threshold, so that all portions of one campaign process the same
 set of discriminants; `--dlo/--dhi` split the range of |D| into portions (here E12 = 10^12).

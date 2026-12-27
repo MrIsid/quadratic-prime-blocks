@@ -54,13 +54,16 @@ cd src && ./build.sh                     # Linux/macOS (g++), runs the self-test
 | Path | Contents |
 |---|---|
 | `paper/` | LaTeX source, bibliography, figure and compiled `paper.pdf` |
-| `src/qgen.cpp` | search program, version 7 (published unchanged; see `REVIEW.md`) |
+| `src/qgen.cpp` | search program, version 8.1: about 3× faster than v7 with identical output; optional selection of discriminants by score and \|D\| (`--rkey`) and the planning mode `plan` (see `CHANGELOG.md`) |
+| `src/archive/qgen_v7.cpp` | version 7, used for all results in the paper (unchanged, SHA-256 `f0a8a293…36b0f9`) |
+| `tests/` | unit tests of the v8 arithmetic and a script that compares the outputs of v7 and v8 |
 | `src/bf.cpp` | brute-force checker without number theory, for validation on small heights |
 | `verify/` | independent verification script and its expected output |
 | `results/` | records, values of the blocks, minimal heights, search campaigns, and the 10^7 recheck (`recheck_1e7.txt`) |
 | `logs/` | final STATS lines of the server runs for L = 41, and the log of the independent census of H(34…37) |
 | `scripts/` | exact commands of all campaigns (`COMMANDS.md`) and a script for running long campaigns in portions |
 | `REVIEW.md` | code review of `qgen` |
+| `CHANGELOG.md` | changes between versions of `qgen` |
 
 ## The story of the project
 

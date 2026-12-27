@@ -67,3 +67,30 @@ No error affecting the published results was found.
 * Windows/MinGW: `%zu` in `printf` (fixed with `%llu`), a crash in thread-local destructors (fixed with
   heap pointers), and a crash from 32-byte AVX stores on the 16-byte-aligned Windows stack (fixed by
   Devin with `prefer-vector-width=128`).
+
+## 5. Addendum: version 8 (25 December 2026)
+
+Version 8 changes only the speed; see `CHANGELOG.md`. Verification:
+
+* `qgen selftest`: all checks pass (10 in v8, 11 in v8.1).
+* `tests/test_arith.cpp`: the new square-root routine agrees with exhaustive search for every N
+  modulo every prime power 2^k, 3^k, …, 13^k up to 2·10^5 (1.1 million cases); the Jacobi symbol
+  agrees with the Euler criterion on 2·10^6 random primes; the Montgomery/Atkin square root is
+  correct on 3·10^5 random primes in (2^16, 2^26).
+* `tests/compare_v7_v8.sh full`: all output lines of v7 and v8 are identical on 17 configurations
+  (search, all, anchor, top with both rankings and with `--score-max`, both signs of D, ranges with
+  `--dlo/--dhi`, and two real L = 41 portions), including the searches that find the blocks of
+  lengths 37 and 39.
+* The Windows build (MinGW-w64, `-mprefer-vector-width=128`) compiles without warnings; it was
+  not run in this review.
+
+Updates to the findings of section 3: finding 1 (stale header) is fixed in v8. Finding 7 is
+superseded: at L = 41, X = 6·10^8 the v7 profile was dominated by cache misses on the component
+tables and by square roots modulo large primes in `roots()` (about two thirds of the time), not by
+the (D, u) loop. In v8 the time is spread roughly evenly over `form()`, `roots()`, the square
+roots modulo large primes, and the (D, u) loop.
+
+Version 8.1 adds the option `--rkey` and the mode `plan` (see `CHANGELOG.md`). Without `--rkey` its
+output is identical to v7 on the same 17 configurations. With `--rkey` the selection of
+discriminants is a heuristic, as in `top`: every reported run is still verified exactly, but the
+search is not complete.
